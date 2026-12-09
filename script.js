@@ -1,6 +1,6 @@
 const DEBUG = false;
 const SCENARIOS_PER_PARTICIPANT = Infinity;
-const DEBRIEFING_URL = '';
+const DEBRIEFING_URL = 'https://www.dropbox.com/scl/fi/s7zgcfbll9dii3x28x2j8/D-briefing.pdf?rlkey=wrbby5i56ibahmxwcn0b3pfwq&st=rm7yumpm&dl=0';
 const CONTACT_EMAIL = 'claire-thais.fantin@uclouvain.be';
 const DATAPIPE_ID = 'bs6iZSyFwoba';
 
@@ -258,7 +258,7 @@ const socialLadder = {
     <div style="overflow-x:auto;">
       <table class="ladder">
         <tr>${ladderCells.map(v => `<td>${ladderLabels[v] ? ladderLabels[v] + '<br>' : ''}${v}</td>`).join('')}</tr>
-        <tr>${ladderCells.map((v, i) => `<td><input type="radio" name="ladder" value="${v}"${i === 0 ? ' required' : ''}></td>`).join('')}</tr>
+        <tr>${ladderCells.map((v, i) => `<td><label><input type="radio" name="ladder" value="${v}"${i === 0 ? ' required' : ''}></label></td>`).join('')}</tr>
       </table>
     </div>`,
   button_label: 'Continuer',
