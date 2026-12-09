@@ -176,7 +176,7 @@ const consent = {
   type: jsPsychSurveyHtmlForm,
   preamble: '<h2 style="text-align:center;">Formulaire de consentement informé</h2>',
   html: `
-    <div style="text-align:justify; line-height:1.5;">
+    <div class="txt">
       <p>Chère participante, cher participant,</p>
       <p>Nous vous remercions de participer à cette étude qui durera approximativement <b>10 à 15 minutes</b>.
         Pour y prendre part, vous devez être âgé·e <b>d'au moins 18 ans</b> et avoir le <b>français comme langue maternelle ou habituelle</b>.</p>
@@ -246,7 +246,7 @@ const ladderLabels = { 1: 'Tout en bas de l\'échelle', 10: 'Tout en haut de l\'
 const socialLadder = {
   type: jsPsychSurveyHtmlForm,
   html: `
-    <div style="text-align:justify; line-height:1.5;">
+    <div class="txt">
       <p>Imaginez que cette échelle représente la place qu'occupent les gens dans la société. En haut de l'échelle se trouvent
         les personnes qui ont le plus d'argent, le niveau d'études le plus élevé et les emplois les plus respectés. En bas se trouvent
         les personnes qui ont le moins d'argent, le niveau d'études le plus bas, les emplois les moins respectés, ou pas d'emploi.
@@ -469,7 +469,7 @@ const debriefing = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `
     <h2 style="text-align:center;">Débriefing</h2>
-    <div style="text-align:justify; line-height:1.5;">
+    <div class="txt">
       <p><b>Merci beaucoup d'avoir participé à cette étude !</b></p>
       <p>Nous nous intéressons à la façon dont le pouvoir social – c'est-à-dire le contrôle sur des ressources et sur d'autres personnes – influence
         nos réactions face aux personnes qui ont de fausses croyances. <b>Plus précisément, nous voulons savoir si les personnes qui ont du pouvoir social
