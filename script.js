@@ -19,10 +19,10 @@ jsPsych.data.addProperties({
   scales_order: SCALES_ORDER.join('>')
 });
 
-const LIKERT7_AGREE = ['1<br>Pas du tout d\'accord', '2', '3', '4', '5', '6', '7<br>Tout à fait d\'accord'];
-const LIKERT7_CONTROL = ['1<br>Aucun contrôle', '2', '3', '4', '5', '6', '7<br>Contrôle total'];
-const LIKERT6_PVQ = ['1<br>Pas du tout comme moi', '2<br>Pas comme moi', '3<br>Un peu comme moi',
-                     '4<br>Moyennement comme moi', '5<br>Comme moi', '6<br>Tout à fait comme moi'];
+const LIKERT7_AGREE = ['1<span class="lk-sep"> – </span><br>Pas du tout d\'accord', '2', '3', '4', '5', '6', '7<span class="lk-sep"> – </span><br>Tout à fait d\'accord'];
+const LIKERT7_CONTROL = ['1<span class="lk-sep"> – </span><br>Aucun contrôle', '2', '3', '4', '5', '6', '7<span class="lk-sep"> – </span><br>Contrôle total'];
+const LIKERT6_PVQ = ['1<span class="lk-sep"> – </span><br>Pas du tout comme moi', '2<span class="lk-sep"> – </span><br>Pas comme moi', '3<span class="lk-sep"> – </span><br>Un peu comme moi',
+                     '4<span class="lk-sep"> – </span><br>Moyennement comme moi', '5<span class="lk-sep"> – </span><br>Comme moi', '6<span class="lk-sep"> – </span><br>Tout à fait comme moi'];
 
 const DOMINANCE_ITEMS = [
   { name: 'dom1', prompt: 'Je pense que j’apprécierais avoir de l’autorité sur d’autres personnes.' },
@@ -113,7 +113,7 @@ function pvqItems() {
 }
 
 function bipolar7(low, high) {
-  return [`1<br>${low}`, '2', '3', '4', '5', '6', `7<br>${high}`];
+  return [`1<span class="lk-sep"> – </span><br>${low}`, '2', '3', '4', '5', '6', `7<span class="lk-sep"> – </span><br>${high}`];
 }
 
 const CONSTRUAL_ITEMS = [
@@ -255,12 +255,7 @@ const socialLadder = {
     </div>
     <div style="text-align:center;"><img src="img/echelle.png" alt="Échelle" style="height:300px;"></div>
     <p style="text-align:center;"><b>Où vous situeriez-vous sur cette échelle, par rapport aux autres personnes de votre pays ?</b></p>
-    <div style="overflow-x:auto;">
-      <table class="ladder">
-        <tr>${ladderCells.map(v => `<td>${ladderLabels[v] ? ladderLabels[v] + '<br>' : ''}${v}</td>`).join('')}</tr>
-        <tr>${ladderCells.map((v, i) => `<td><label><input type="radio" name="ladder" value="${v}"${i === 0 ? ' required' : ''}></label></td>`).join('')}</tr>
-      </table>
-    </div>`,
+    <div class="ladder">${ladderCells.map((v, i) => `<label class="ladder-opt"><span class="ladder-cap">${ladderLabels[v] || ''}</span><span class="ladder-num">${v}</span><input type="radio" name="ladder" value="${v}"${i === 0 ? ' required' : ''}></label>`).join('')}</div>`,
   button_label: 'Continuer',
   data: { task: 'social_ladder' },
   on_finish: function (data) {
